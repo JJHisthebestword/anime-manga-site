@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动漫漫画资源站 - 免费观看最新动漫和漫画</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-play-circle"></i>
+                <h1>动漫漫画站</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home" class="nav-link active">首页</a></li>
+                    <li><a href="#anime" class="nav-link">动漫</a></li>
+                    <li><a href="#manga" class="nav-link">漫画</a></li>
+                    <li><a href="#favorites" class="nav-link">收藏</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <h2>发现精彩的动漫和漫画世界</h2>
+                <p>免费观看最新最热门的动漫作品，阅读精彩漫画</p>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索动漫或漫画...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="filters">
+            <div class="container">
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-type="all">全部</button>
+                    <button class="filter-btn" data-type="anime">动漫</button>
+                    <button class="filter-btn" data-type="manga">漫画</button>
+                </div>
+                <div class="genre-filters">
+                    <select id="genreFilter">
+                        <option value="">选择类型</option>
+                        <option value="action">动作</option>
+                        <option value="romance">恋爱</option>
+                        <option value="comedy">喜剧</option>
+                        <option value="drama">剧情</option>
+                        <option value="fantasy">奇幻</option>
+                        <option value="sci-fi">科幻</option>
+                        <option value="horror">恐怖</option>
+                        <option value="slice-of-life">日常</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">选择状态</option>
+                        <option value="ongoing">连载中</option>
+                        <option value="completed">已完结</option>
+                        <option value="upcoming">即将上映</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container">
+                <div class="section-header">
+                    <h3>热门推荐</h3>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                        <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+                <div class="items-grid" id="itemsContainer">
+                    <!-- 动态内容将在这里生成 -->
+                </div>
+                <div class="load-more">
+                    <button id="loadMoreBtn">加载更多</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <p>提供最新最全的免费动漫漫画资源</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#anime">动漫</a></li>
+                        <li><a href="#manga">漫画</a></li>
+                        <li><a href="#favorites">收藏</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 动漫漫画站. 仅供学习交流使用.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 模态框 -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="item-details">
+                    <img id="modalImage" src="" alt="">
+                    <div class="item-info">
+                        <h3 id="modalTitle"></h3>
+                        <p id="modalDescription"></p>
+                        <div class="item-meta">
+                            <span class="genre" id="modalGenre"></span>
+                            <span class="status" id="modalStatus"></span>
+                            <span class="rating" id="modalRating"></span>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-primary" id="watchBtn">
+                                <i class="fas fa-play"></i> 观看/阅读
+                            </button>
+                            <button class="btn-secondary" id="favoriteBtn">
+                                <i class="far fa-heart"></i> 收藏
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js?v=2"></script>
+    <script src="script.js?v=2"></script>
+</body>
+</html>
